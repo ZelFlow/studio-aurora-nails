@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<script>
+/* ==========================================================
+   DATOS DEL NEGOCIO — cambiá solo esta parte para cada cliente
+   ========================================================== */
+const NEGOCIO = {
+  nombre: "Studio Aurora Nails",
+  frase: "Uñas prolijas, que duran y te quedan como las soñaste.",
+  descripcion: "Somos un estudio chico en Córdoba. Trabajamos con turno, sin apuro y con productos de primera.",
+
+  // Número con código de país, sin + ni espacios (54 9 + característica + número)
+  whatsapp: "5493510000000",
+  mensajeWhatsapp: "Hola! Quiero sacar un turno",
+
+  direccion: "Córdoba, Argentina",
+  // Lo que se busca en Google Maps para el mapa (puede ser la dirección o el nombre del local)
+  mapa: "Córdoba, Argentina",
+
+  // Foto que aparece al lado del título en la portada
+  fotoPortada: "fotos/1.jpg",
+
+  servicios: [
+    { nombre: "Semipermanente", precio: 19000, duracion: "1 h",
+      detalle: "Esmaltado que te dura 2 o 3 semanas sin saltarse. Incluye limado, cutículas y el color que quieras." },
+    { nombre: "Kapping", precio: 22000, duracion: "1 h 15 min",
+      detalle: "Una capa de gel sobre tu uña natural para que no se quiebre. Ideal si las tenés finitas o te las comés." },
+    { nombre: "Soft gel", precio: 24000, duracion: "1 h 30 min",
+      detalle: "Tips de gel flexibles, livianos y con terminación natural. Elegís el largo y la forma." },
+    { nombre: "Esculpidas", precio: 29000, duracion: "2 h",
+      detalle: "Uñas armadas a medida, para cuando querés largo, forma y diseño sin límites." }
+  ],
+
+  horarios: [
+    { dias: "Lunes a viernes", horas: "10 a 20 h" },
+    { dias: "Sábados",         horas: "10 a 15 h" },
+    { dias: "Domingos y feriados", horas: "Cerrado" }
+  ],
+
+  // Galería: poné la ruta de cada foto en "src" (ej: "fotos/1.jpg" o un link).
+  // Si "src" queda vacío, se muestra un recuadro de color de muestra.
+  galeria: [
+    { src: "fotos/1.jpg", texto: "Francesitas con glitter" },
+    { src: "fotos/2.jpg", texto: "Nude" },
+    { src: "fotos/3.jpg", texto: "Soft gel almendra" },
+    { src: "fotos/4.jpg", texto: "Diseño de corazones" },
+    { src: "fotos/5.jpg", texto: "Esculpidas con apliques" },
+    { src: "fotos/6.jpg", texto: "Glitter y anillos" }
+  ],
+
+  preguntas: [
+    { p: "¿Cuánto me dura el semipermanente?",
+      r: "Entre 2 y 3 semanas, depende de cuánto te crezcan y de cómo cuides las manos. Usar guantes para limpiar ayuda un montón." },
+    { p: "Vengo con uñas de otro lado, ¿me las sacan?",
+      r: "Sí. Avisanos cuando pidas el turno así te reservamos un ratito más para el retiro, que tiene un pequeño adicional." },
+    { p: "¿Puedo llevar una foto del diseño que quiero?",
+      r: "¡Obvio! Mandala por WhatsApp antes del turno así vemos el tiempo y te pasamos el precio del diseño." },
+    { p: "¿Cómo se paga?",
+      r: "Efectivo, transferencia o Mercado Pago." },
+    { p: "¿Qué pasa si llego tarde o no puedo ir?",
+      r: "Te esperamos hasta 15 minutos. Si no podés venir, avisanos con 24 h así le damos el lugar a otra persona." }
+  ]
+};
+/* ================= FIN DE LOS DATOS ================= */
+</script>
+
+<title>Studio Aurora Nails</title>
+<meta name="description" content="Centro de uñas: semipermanente, kapping, soft gel y esculpidas. Pedí tu turno por WhatsApp.">
+<meta name="theme-color" content="#f7e9e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --crema: #fffaf8;
+    --rubor: #f7e9e6;
+    --rosa: #e8c4c4;
+    --rosa-fuerte: #c98b93;
+    --malva: #8e5a6a;
+    --texto: #4a3239;
+    --texto-suave: #7d6469;
+    --verde-wa: #25d366;
+    --radio: 22px;
+    --sombra: 0 10px 30px rgba(142, 90, 106, .12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 300;
+    color: var(--texto);
+    background: var(--crema);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; -webkit-tap-highlight-color: transparent; }
+
+  /* Sin recuadro al tocar o hacer clic; contorno suave solo al navegar con teclado */
+  a:focus, button:focus, summary:focus { outline: none; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--rosa-fuerte);
+    outline-offset: 4px;
+    border-radius: 10px;
+  }
+
+  .contenedor { width: min(1100px, 100% - 40px); margin-inline: auto; }
+
+  /* ---------- Encabezado ---------- */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255, 250, 248, .85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201, 139, 147, .15);
+  }
+  .barra { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .logo { font-weight: 500; font-size: 1.1rem; letter-spacing: .02em; text-decoration: none; }
+  .logo span { color: var(--rosa-fuerte); }
+  nav { display: none; gap: 28px; }
+  nav a { text-decoration: none; font-size: .95rem; color: var(--texto-suave); transition: color .2s; }
+  nav a:hover { color: var(--malva); }
+  .btn-chico {
+    text-decoration: none; font-size: .9rem; font-weight: 500;
+    padding: 8px 16px; border-radius: 999px;
+    background: var(--malva); color: #fff;
+  }
+
+  /* ---------- Portada ---------- */
+  .portada {
+    position: relative; overflow: hidden;
+    padding: 40px 0 70px;
+    background: linear-gradient(160deg, var(--rubor) 0%, var(--crema) 60%);
+    text-align: center;
+  }
+  .portada::before, .portada::after {
+    content: ""; position: absolute; border-radius: 50%;
+    filter: blur(40px); opacity: .55; z-index: 0;
+  }
+  .portada::before { width: 260px; height: 260px; background: var(--rosa); top: -60px; right: -80px; }
+  .portada::after  { width: 220px; height: 220px; background: #f3d9c9; bottom: -70px; left: -70px; }
+  .portada .contenedor { position: relative; z-index: 1; }
+  .portada-grilla { display: grid; gap: 32px; align-items: center; }
+  .portada-foto {
+    order: -1; /* en celular va arriba del título */
+    width: min(100%, 280px); margin-inline: auto;
+    aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden;
+    box-shadow: 0 20px 40px rgba(142, 90, 106, .22);
+  }
+  .portada-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .etiqueta {
+    display: inline-block; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--malva); background: rgba(255,255,255,.7);
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 22px;
+  }
+  .portada h1 {
+    font-weight: 500; font-size: clamp(2.3rem, 9vw, 4.2rem);
+    line-height: 1.05; letter-spacing: -.02em; margin-bottom: 18px;
+  }
+  .portada h1 em { font-style: normal; color: var(--rosa-fuerte); }
+  .portada .frase { font-size: 1.15rem; color: var(--texto-suave); max-width: 460px; margin: 0 auto 32px; }
+  .botones { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; max-width: 300px;
+    padding: 15px 26px; border-radius: 999px;
+    font: inherit; font-weight: 500; font-size: 1rem;
+    text-decoration: none; cursor: pointer; border: 0;
+    transition: transform .15s, box-shadow .2s, background .2s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-principal { background: var(--malva); color: #fff; box-shadow: var(--sombra); }
+  .btn-principal:hover { background: #7a4b5a; }
+  .btn-secundario { background: #fff; color: var(--malva); border: 1px solid var(--rosa); }
+  .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* ---------- Secciones ---------- */
+  section { padding: 70px 0; }
+  .titulo { text-align: center; margin-bottom: 40px; }
+  .titulo small {
+    display: block; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--rosa-fuerte); margin-bottom: 8px;
+  }
+  .titulo h2 { font-weight: 500; font-size: clamp(1.8rem, 6vw, 2.5rem); letter-spacing: -.01em; }
+  .titulo p { color: var(--texto-suave); margin-top: 10px; }
+
+  /* ---------- Servicios ---------- */
+  .servicios { display: grid; gap: 18px; }
+  .servicio {
+    background: #fff; border-radius: var(--radio); padding: 26px 24px;
+    box-shadow: var(--sombra); display: flex; flex-direction: column;
+    border: 1px solid rgba(232, 196, 196, .4);
+  }
+  .servicio-cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .servicio h3 { font-weight: 500; font-size: 1.3rem; }
+  .precio { font-weight: 600; font-size: 1.3rem; color: var(--malva); white-space: nowrap; }
+  .duracion { font-size: .85rem; color: var(--rosa-fuerte); margin-bottom: 10px; }
+  .servicio p { color: var(--texto-suave); font-size: .97rem; margin-bottom: 20px; flex-grow: 1; }
+  .servicio .btn { max-width: none; padding: 12px 20px; font-size: .95rem; }
+
+  /* ---------- Galería ---------- */
+  .fondo-rubor { background: var(--rubor); }
+  .galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .foto {
+    position: relative; aspect-ratio: 1; max-height: 280px; width: 100%;
+    border-radius: 18px; overflow: hidden;
+    background: var(--rosa);
+  }
+  .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .foto:hover img { transform: scale(1.05); }
+  .foto-vacia {
+    width: 100%; height: 100%;
+    display: flex; align-items: flex-end; padding: 12px;
+    color: #fff; font-weight: 500; font-size: .9rem;
+  }
+  .foto:nth-child(1) .foto-vacia { background: linear-gradient(135deg, #f2c6c9, #d99aa5); }
+  .foto:nth-child(2) .foto-vacia { background: linear-gradient(135deg, #f5dccf, #d9a98f); }
+  .foto:nth-child(3) .foto-vacia { background: linear-gradient(135deg, #e9d3e6, #b98fb3); }
+  .foto:nth-child(4) .foto-vacia { background: linear-gradient(135deg, #f7e1dc, #e3a5a0); }
+  .foto:nth-child(5) .foto-vacia { background: linear-gradient(135deg, #f3cfd8, #c98b93); }
+  .foto:nth-child(6) .foto-vacia { background: linear-gradient(135deg, #e5dbe9, #9d7a95); }
+  .foto-texto {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 10px;
+    background: linear-gradient(transparent, rgba(74, 50, 57, .55));
+    color: #fff; font-size: .85rem; font-weight: 500;
+  }
+
+  /* ---------- Horarios y ubicación ---------- */
+  .info { display: grid; gap: 22px; }
+  .tarjeta { background: #fff; border-radius: var(--radio); padding: 26px 24px; box-shadow: var(--sombra); }
+  .tarjeta h3 { font-weight: 500; font-size: 1.25rem; margin-bottom: 16px; }
+  .horario {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 12px 0; border-bottom: 1px dashed var(--rosa);
+  }
+  .horario:last-child { border-bottom: 0; }
+  .horario span:last-child { font-weight: 500; text-align: right; }
+  .cerrado { color: var(--rosa-fuerte); }
+  .direccion { color: var(--texto-suave); margin-bottom: 16px; }
+  .mapa { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--rubor); margin-bottom: 14px; }
+  .mapa iframe { width: 100%; height: 100%; border: 0; }
+  .link-mapa { color: var(--malva); font-weight: 500; font-size: .95rem; }
+
+  /* ---------- Preguntas ---------- */
+  .preguntas { max-width: 720px; margin-inline: auto; display: grid; gap: 12px; }
+  details {
+    background: #fff; border-radius: 18px; padding: 0 22px;
+    border: 1px solid rgba(232, 196, 196, .6);
+  }
+  summary {
+    list-style: none; cursor: pointer; padding: 18px 0;
+    font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; font-size: 1.5rem; font-weight: 300; color: var(--rosa-fuerte);
+    transition: transform .2s; line-height: 1;
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--texto-suave); padding-bottom: 18px; }
+
+  /* ---------- Cierre y pie ---------- */
+  .cierre { text-align: center; background: linear-gradient(160deg, var(--rubor), var(--crema)); }
+  .cierre h2 { font-weight: 500; font-size: clamp(1.7rem, 6vw, 2.3rem); margin-bottom: 10px; }
+  .cierre p { color: var(--texto-suave); margin-bottom: 26px; }
+
+  footer {
+    text-align: center; padding: 34px 0 110px;
+    font-size: .88rem; color: var(--texto-suave);
+    border-top: 1px solid rgba(201, 139, 147, .2);
+  }
+  footer .marca { font-weight: 500; color: var(--texto); margin-bottom: 4px; }
+  footer .credito { margin-top: 14px; font-size: .82rem; }
+  footer .credito a { color: var(--malva); font-weight: 500; text-decoration: none; }
+  footer .credito a:hover { text-decoration: underline; }
+
+  /* ---------- Botón flotante de WhatsApp ---------- */
+  .wa-flotante {
+    position: fixed; z-index: 50;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--verde-wa); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, .4);
+    transition: transform .2s;
+    animation: latido 2.8s ease-in-out infinite;
+  }
+  .wa-flotante:hover { transform: scale(1.08); }
+  .wa-flotante svg { width: 32px; height: 32px; }
+  @keyframes latido {
+    0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, .4), 0 0 0 0 rgba(37, 211, 102, .35); }
+    50%      { box-shadow: 0 8px 24px rgba(37, 211, 102, .4), 0 0 0 12px rgba(37, 211, 102, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wa-flotante { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- Pantallas más grandes ---------- */
+  @media (min-width: 640px) {
+    .botones { flex-direction: row; justify-content: center; }
+    .btn { width: auto; }
+    .servicios { grid-template-columns: repeat(2, 1fr); }
+    .galeria { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  }
+  @media (min-width: 900px) {
+    nav { display: flex; }
+    .portada { padding: 90px 0 100px; text-align: left; }
+    .portada-grilla { grid-template-columns: 1.2fr 1fr; gap: 60px; }
+    .portada-foto { order: 1; width: 100%; max-width: 400px; margin: 0 0 0 auto; }
+    .portada .frase { margin-left: 0; }
+    .botones { justify-content: flex-start; }
+    section { padding: 100px 0; }
+    .servicios { grid-template-columns: repeat(4, 1fr); }
+    .info { grid-template-columns: 1fr 1.4fr; align-items: start; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="contenedor barra">
+    <a href="#inicio" class="logo" data-logo></a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Trabajos</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn-chico" data-wa target="_blank" rel="noopener">Turnos</a>
+  </div>
+</header>
+
+<main>
+  <!-- Portada -->
+  <section class="portada" id="inicio">
+    <div class="contenedor portada-grilla">
+      <div class="portada-texto">
+        <span class="etiqueta">Uñas · Manicuría</span>
+        <h1 data-titulo></h1>
+        <p class="frase" data-frase></p>
+        <div class="botones">
+          <a class="btn btn-principal" data-wa target="_blank" rel="noopener">Pedí tu turno</a>
+          <a class="btn btn-secundario" href="#servicios">Ver servicios y precios</a>
+        </div>
+      </div>
+      <div class="portada-foto"><img id="foto-portada" alt="Manos con uñas recién hechas"></div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios">
+    <div class="contenedor">
+      <div class="titulo">
+        <small>Servicios</small>
+        <h2>¿Qué te hacemos?</h2>
+        <p data-descripcion></p>
+      </div>
+      <div class="servicios" id="lista-servicios"></div>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section id="galeria" class="fondo-rubor">
+    <div class="contenedor">
+      <div class="titulo">
+        <small>Trabajos</small>
+        <h2>Algunas manos que pasaron por acá</h2>
+      </div>
+      <div class="galeria" id="lista-galeria"></div>
+    </div>
+  </section>
+
+  <!-- Horarios y ubicación -->
+  <section id="horarios">
+    <div class="contenedor">
+      <div class="titulo">
+        <small>Cuándo y dónde</small>
+        <h2>Horarios y ubicación</h2>
+      </div>
+      <div class="info">
+        <div class="tarjeta">
+          <h3>Horarios</h3>
+          <div id="lista-horarios"></div>
+        </div>
+        <div class="tarjeta">
+          <h3>Cómo llegar</h3>
+          <p class="direccion" data-direccion></p>
+          <div class="mapa"><iframe id="mapa" title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="link-mapa" id="link-mapa" target="_blank" rel="noopener">Abrir en Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes -->
+  <section id="preguntas" class="fondo-rubor">
+    <div class="contenedor">
+      <div class="titulo">
+        <small>Dudas</small>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="preguntas" id="lista-preguntas"></div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="cierre">
+    <div class="contenedor">
+      <h2>¿Arrancamos?</h2>
+      <p>Escribinos y te pasamos los horarios libres de esta semana.</p>
+      <a class="btn btn-principal" data-wa target="_blank" rel="noopener">Pedir turno por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p class="marca" data-nombre></p>
+    <p data-direccion></p>
+    <p class="credito">Web hecha por <a href="https://instagram.com/zelflow.ar" target="_blank" rel="noopener">ZelFlow</a></p>
+  </div>
+</footer>
+
+<a class="wa-flotante" data-wa target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.7l4.7-1.2A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M8.6 7.3c.3-.3.8-.3 1 .1l.9 2c.1.3.1.6-.2.8l-.6.6a7.4 7.4 0 0 0 3.5 3.5l.6-.6c.2-.3.5-.3.8-.2l2 .9c.4.2.4.7.1 1-.8.8-1.9 1.2-3 .8a10.3 10.3 0 0 1-5.8-5.8c-.4-1.1 0-2.3.7-3.1z" fill="currentColor"/>
+  </svg>
+</a>
+
+<script>
+  const N = NEGOCIO;
+  const linkWa = (msj) => "https://wa.me/" + N.whatsapp + "?text=" + encodeURIComponent(msj);
+  const pesos = (n) => "$" + Number(n).toLocaleString("es-AR");
+  const iconoWa = document.querySelector(".wa-flotante svg").outerHTML;
+
+  // Textos generales
+  document.title = N.nombre + " | Uñas en " + N.direccion;
+  document.getElementById("foto-portada").src = N.fotoPortada;
+  document.querySelectorAll("[data-nombre]").forEach(el => el.textContent = N.nombre);
+  document.querySelectorAll("[data-frase]").forEach(el => el.textContent = N.frase);
+  document.querySelectorAll("[data-descripcion]").forEach(el => el.textContent = N.descripcion);
+  document.querySelectorAll("[data-direccion]").forEach(el => el.textContent = N.direccion);
+  document.querySelectorAll("[data-wa]").forEach(el => el.href = linkWa(N.mensajeWhatsapp));
+
+  // Logo y título: la última palabra del nombre va en color
+  const partes = N.nombre.split(" ");
+  const ultima = partes.pop();
+  const nombreColor = (partes.length ? partes.join(" ") + " " : "") + "<span>" + ultima + "</span>";
+  document.querySelector("[data-logo]").innerHTML = nombreColor;
+  document.querySelector("[data-titulo]").innerHTML = nombreColor.replace("span>", "em>").replace("</span>", "</em>");
+
+  // Servicios
+  document.getElementById("lista-servicios").innerHTML = N.servicios.map(s => `
+    <article class="servicio">
+      <div class="servicio-cabecera">
+        <h3>${s.nombre}</h3>
+        <span class="precio">${pesos(s.precio)}</span>
+      </div>
+      ${s.duracion ? `<div class="duracion">Duración aprox. ${s.duracion}</div>` : ""}
+      <p>${s.detalle}</p>
+      <a class="btn btn-principal" href="${linkWa(N.mensajeWhatsapp + " de " + s.nombre)}" target="_blank" rel="noopener">
+        ${iconoWa} Pedir turno
+      </a>
+    </article>`).join("");
+
+  // Galería
+  document.getElementById("lista-galeria").innerHTML = N.galeria.map(f => `
+    <figure class="foto">
+      ${f.src
+        ? `<img src="${f.src}" alt="${f.texto}" loading="lazy"><figcaption class="foto-texto">${f.texto}</figcaption>`
+        : `<div class="foto-vacia">${f.texto}</div>`}
+    </figure>`).join("");
+
+  // Horarios
+  document.getElementById("lista-horarios").innerHTML = N.horarios.map(h => `
+    <div class="horario">
+      <span>${h.dias}</span>
+      <span class="${/cerrado/i.test(h.horas) ? "cerrado" : ""}">${h.horas}</span>
+    </div>`).join("");
+
+  // Mapa
+  const busqueda = encodeURIComponent(N.mapa);
+  document.getElementById("mapa").src = "https://www.google.com/maps?q=" + busqueda + "&output=embed";
+  document.getElementById("link-mapa").href = "https://www.google.com/maps/search/?api=1&query=" + busqueda;
+
+  // Preguntas frecuentes
+  document.getElementById("lista-preguntas").innerHTML = N.preguntas.map(q => `
+    <details>
+      <summary>${q.p}</summary>
+      <p>${q.r}</p>
+    </details>`).join("");
+</script>
+</body>
+</html>
